@@ -1,0 +1,31 @@
+name = "cineframe-media"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
+
+[vars]
+SITE_URL = "https://cineframemedia.in"
+OWNER_PORTAL_PATH = "/cf-studio-owner-7x9k"
+TEAM_PORTAL_PATH = "/cf-studio-team-4m2p"
+TURNSTILE_SITE_KEY = ""
+
+# Bindings (replace placeholder IDs after provisioning via `wrangler d1 create`, `wrangler kv namespace create`, `wrangler r2 bucket create`)
+[[d1_databases]]
+binding = "DB"
+database_name = "cineframe-db"
+database_id = "b27d1d95-13f4-4500-92bc-fff689567dcb"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "686f9dab517045a8889887494928ff83"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "cineframe-media-assets"

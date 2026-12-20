@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html class="cf-is-embed cf-embed-mode" data-theme="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Works | CINE FRAME MEDIA</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="../assets/css/service-page.css" rel="stylesheet"/>
+
+<style>
+    #page-portfolio {
+      padding: 32px 0 52px;
+    }
+    #page-portfolio .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      box-sizing: border-box;
+    }
+    .pf-header-10 {
+      text-align: center;
+      margin: 0 auto 26px;
+      padding-bottom: 18px;
+      max-width: 780px;
+      border-bottom: 1px solid var(--line, rgba(22,22,24,0.1));
+    }
+    .pf-header-10 .pf-kicker-10 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent, #DE8E0B);
+      margin-bottom: 8px;
+    }
+    .pf-header-10 h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.14;
+      margin: 0;
+      color: var(--ink-900, #161618);
+    }
+
+    /* Centered 5-Card Discipline Switcher */
+    .pf-visual-bar {
+      background: #0D111C;
+      border: 1px solid rgba(243, 169, 28, 0.16);
+      border-radius: 20px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 auto 24px;
+      max-width: 1180px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.14);
+    }
+    .pf-vis-card {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      height: 112px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: #141824;
+      cursor: pointer;
+      padding: 0;
+      text-align: center;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pf-vis-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.48;
+      transition: opacity 0.25s ease, transform 0.35s ease;
+    }
+    .pf-vis-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11,13,22,0.22) 0%, rgba(11,13,22,0.88) 100%);
+    }
+    .pf-vis-card:hover img {
+      opacity: 0.72;
+      transform: scale(1.04);
+    }
+    .pf-vis-card.active {
+      border: 2px solid var(--accent, #F3A91C);
+      box-shadow: 0 0 0 1px rgba(243, 169, 28, 0.35), 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .pf-vis-card.active img {
+      opacity: 0.68;
+    }
+    .pf-vis-meta {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .pf-vis-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent, #F3A91C);
+      margin-bottom: 2px;
+      letter-spacing: 0.08em;
+    }
+    .pf-vis-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    /* Centered Sub-Service Filter Pills */
+    .portfolio-filter-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      margin: 0 auto 26px;
+      max-width: 1040px;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line, rgba(22,22,24,0.12));
+      background: var(--bg-surface, #FFFFFF);
+      color: var(--ink-700, #3A3834);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-pill:hover {
+      border-color: var(--accent, #DE8E0B);
+      color: var(--ink-900, #161618);
+    }
+    .cat-pill.active {
+      background: var(--accent, #DE8E0B);
+      border-color: var(--accent, #DE8E0B);
+      color: #FFFFFF;
+    }
+    .cat-pill .cat-n {
+      opacity: 0.78;
+      margin-left: 4px;
+      font-weight: 500;
+    }
+    #portfolioCount {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-400, #78746C);
+    }
+
+    /* Clean 4-Column Responsive Grid with Outer Padding */
+    .portfolio-grid-4 {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 18px !important;
+      align-items: stretch !important;
+    }
+    .pf-tile {
+      display: flex !important;
+      flex-direction: column !important;
+      border-radius: 16px !important;
+      overflow: hidden !important;
+      background: var(--bg-surface, #FFFFFF) !important;
+      border: 1px solid var(--line, rgba(22,22,24,0.09)) !important;
+      box-shadow: 0 8px 22px rgba(22,22,24,0.06) !important;
+      cursor: zoom-in !important;
+      transition: transform 0.24s ease, box-shadow 0.24s ease !important;
+      height: 100% !important;
+      aspect-ratio: auto !important;
+    }
+    .pf-tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(22,22,24,0.12) !important;
+    }
+    .pf-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      overflow: hidden;
+      background: #14161D;
+      flex-shrink: 0;
+    }
+    .pf-thumb img {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: none !important;
+      object-fit: cover !important;
+      display: block !important;
+      transition: transform 0.45s ease !important;
+    }
+    .pf-tile:hover .pf-thumb img {
+      transform: scale(1.04) !important;
+    }
+    .pf-kind {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(15, 17, 22, 0.84);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .pf-meta {
+      padding: 13px 15px 15px;
+      background: var(--bg-surface, #FFFFFF);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+    .pf-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent, #DE8E0B);
+    }
+    .pf-meta h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--ink-900, #161618);
+    }
+
+    html[data-theme="dark"] .pf-tile,
+    html[data-theme="dark"] .pf-meta {
+      background: #151722 !important;
+      border-color: rgba(255,255,255,0.1) !important;
+    }
+    html[data-theme="dark"] .pf-meta h3 {
+      color: #F7F4EE;
+    }
+    html[data-theme="dark"] .cat-pill {
+      background: #151722;
+      border-color: rgba(255,255,255,0.12);
+      color: #E2DDD4;
+    }
+    html[data-theme="dark"] .cat-pill.active {
+      background: var(--accent, #DE8E0B);
+      border-color: var(--accent, #DE8E0B);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .pf-visual-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .portfolio-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    @media (max-width: 640px) {
+      #page-portfolio .container {
+        padding: 0 14px;
+      }
+      .pf-visual-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 10px;
+        gap: 8px;
+      }
+      .pf-vis-card {
+        height: 86px;
+      }
+      .pf-visual-bar .pf-vis-card:last-child {
+        grid-column: 1 / -1;
+        height: 76px;
+      }
+      .cat-pills {
+        gap: 6px;
+      }
+      .cat-pill {
+        padding: 7px 12px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .portfolio-grid-4 {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+      }
+    }
+    .lightbox-card {
+      position: relative;
+      width: fit-content;
+      min-width: min(290px, 92vw);
+      max-width: min(94vw, 900px);
+      background: #10141F;
+      color: #F7F4EC;
+      border: 1px solid rgba(243, 169, 28, 0.28);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.68);
+    }
+    .lb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #070A12;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .lb-stage img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: 70vh;
+      height: auto;
+      object-fit: cover;
+    }
+    .lb-stage .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 14, 24, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .lb-stage .lb-nav:hover { background: var(--accent, #DE8E0B); border-color: var(--accent, #DE8E0B); color: #111; }
+    .lb-stage .lb-prev { left: 12px; }
+    .lb-stage .lb-next { right: 12px; }
+    .lb-meta {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #10141F;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body class="cf-embed-mode">
+<section class="page-view active" id="page-portfolio">
+<div class="container">
+<div class="pf-header-10">
+<span class="pf-kicker-10">OUR WORKS</span>
+<h1 id="portfolioTitle">Graphic Design &amp; Brand Identity</h1>
+</div>
+<div aria-label="Service Disciplines" class="pf-visual-bar" id="worksVisualStrip" role="tablist"></div>
+<div class="portfolio-filter-bar">
+<div class="cat-pills" id="portfolioCatPills"></div>
+<span id="portfolioCount"></span>
+</div>
+<div class="portfolio-grid-4" id="portfolioGrid4"></div>
+</div>
+</section>
+<!-- Standalone Lightbox Fallback -->
+<div aria-label="Work preview" aria-modal="true" class="lightbox-overlay" data-pf-action="overlay-close" id="portfolioLightbox" role="dialog">
+<div class="lightbox-card">
+<button aria-label="Close" class="lb-close" data-pf-action="close-lb" type="button">×</button>
+<div class="lb-stage">
+<button aria-label="Previous" class="lb-nav lb-prev" data-pf-action="step-lb" data-pf-step="-1" type="button">‹</button>
+<img alt="" id="lbImg" src=""/>
+<button aria-label="Next" class="lb-nav lb-next" data-pf-action="step-lb" data-pf-step="1" type="button">›</button>
+</div>
+<div class="lb-meta">
+<div>
+<span id="lbCat" style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);display:block;"></span>
+<strong id="lbTitle" style="font-size:17px;"></strong>
+<small id="lbPos" style="display:block;color:var(--ink-400);margin-top:2px;"></small>
+</div>
+<button class="btn-primary" data-pf-action="enquire-lb" type="button">Enquire Similar →</button>
+</div>
+</div>
+</div>
+
+<script src="/assets/js/embed-portfolio.js"></script></body>
+</html>

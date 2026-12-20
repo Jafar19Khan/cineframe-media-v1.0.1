@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html class="cf-embed-mode" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>3D Gallery Wall</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Newsreader:ital,wght@0,400;0,600;1,400&amp;family=Space+Mono&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f2f2f0;--ink:#101010;--mute:#8a8a86;--d:'Bebas Neue',Impact,sans-serif;--s:'Newsreader',Georgia,serif;--m:'Space Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--s);-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.2s}canvas.rdy{opacity:1}canvas.drag{cursor:grabbing}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.09))}
+nav{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:22px;padding:0 18px;z-index:30;font-size:15px}
+nav a{color:inherit;text-decoration:none}.logo{font:27px var(--d);letter-spacing:1px}.sp{flex:1}
+.hud{position:fixed;left:0;right:0;bottom:10px;text-align:center;z-index:10;pointer-events:none;transition:opacity .5s}
+.hud small,.hint{font:10px var(--m);letter-spacing:.22em;color:#52524e}
+.hud h1{color:#101010;text-shadow:0 1px 0 rgba(255,255,255,0.6)}
+.hud h1{font:400 clamp(28px,4.4vw,54px)/1 var(--d);letter-spacing:.04em;margin:4px 0 0;transition:opacity .3s}
+.hint{position:fixed;right:20px;bottom:18px;text-align:right;line-height:1.8;letter-spacing:.14em;font-size:9px;z-index:10;pointer-events:none;transition:opacity .5s}
+.arrows{position:fixed;right:20px;bottom:64px;display:flex;gap:6px;z-index:12;transition:opacity .5s}
+body.zoom .hud,body.zoom .hint,body.zoom .arrows{opacity:0;pointer-events:none}
+.viewer{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;grid-template-columns:1.4fr 1fr;opacity:0;pointer-events:none;transition:opacity .6s}
+.viewer.on{opacity:1;pointer-events:auto}
+.vimg{position:relative;background:#e9e9e6;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:80px 6vw 64px;cursor:zoom-in}
+.vimg img{max-width:100%;max-height:100%;box-shadow:0 30px 70px #0003;transform:scale(.94);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s;user-select:none;-webkit-user-drag:none}
+.viewer.on .vimg img{transform:scale(1);opacity:1}.vimg.z{cursor:zoom-out}.vimg.z img{transition:transform .35s;transform:scale(1.9)}
+.vcount{position:absolute;left:5vw;bottom:24px;font:10px var(--m);letter-spacing:.18em;color:var(--mute)}
+.vinfo{padding:80px 4.5vw 36px;overflow:auto;display:flex;flex-direction:column;transform:translateX(30px);opacity:0;transition:transform .9s .15s cubic-bezier(.2,.8,.2,1),opacity .7s .15s}
+.viewer.on .vinfo{transform:none;opacity:1}
+.vinfo h2{font:400 clamp(46px,5.4vw,84px)/.9 var(--d);letter-spacing:.03em;margin:10px 0 8px}.vinfo h3{font:400 26px var(--d);color:var(--mute);letter-spacing:.05em;margin-bottom:18px}
+.vinfo p{line-height:1.6;color:#333;margin-bottom:24px;max-width:46ch}
+.lab{font:10px var(--m);letter-spacing:.16em;color:var(--mute)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}.chips button{border:1px solid #0004;background:none;padding:9px 14px;font:11px var(--m);cursor:pointer;color:inherit}.chips .on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.btn{display:inline-block;background:#000;color:#fff;padding:15px 28px;font:12px var(--m);letter-spacing:.14em;text-decoration:none;align-self:flex-start}
+.back{position:absolute;top:22px;left:22px;z-index:3;background:#000;color:#fff;border:0;border-radius:99px;padding:11px 20px;font:11px var(--m);letter-spacing:.14em;cursor:pointer}.back:hover{background:#333}
+.pn{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:34px}.pn button{width:38px;height:38px;border-radius:50%;border:1px solid #0003;background:none;cursor:pointer;font-size:14px;color:inherit}.pn button:hover{background:#000;color:#fff}.pn span{font:10px var(--m);letter-spacing:.14em;color:var(--mute);margin-left:8px}
+.arrows button{width:36px;height:36px;border-radius:50%;border:1px solid #0003;background:#fffd;cursor:pointer;font-size:14px;color:inherit}.arrows button:hover{background:#000;color:#fff}
+#ld{position:fixed;inset:0;display:grid;place-items:center;font:10px var(--m);letter-spacing:.24em;color:var(--mute);z-index:5;pointer-events:none}
+#err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:50;font:14px var(--m);background:#0b0b0d;color:#f7f4ee}
+.cf-wall-fallback{width:min(1180px,100%);max-height:90vh;overflow:auto;text-align:left}
+.cf-wall-fallback>p{font:10px var(--m);letter-spacing:.2em;color:#e6a32a}
+.cf-wall-fallback h2{font:42px var(--d);margin:10px 0 24px}
+.cf-wall-fallback-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cf-wall-fallback-card{border:1px solid #ffffff22;background:#151519;color:#fff;text-align:left;padding:8px;cursor:pointer}
+.cf-wall-fallback-card img{width:100%;height:190px;object-fit:cover;display:block}
+.cf-wall-fallback-card span{display:block;padding:10px 4px;font:12px var(--m)}
+.cf-wall-fallback small{display:block;color:#aaa;margin-top:18px}
+@media(max-width:760px){.cf-wall-fallback-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cf-wall-fallback-card img{height:150px}}
+@media(max-width:760px){nav .nl{display:none}.viewer{grid-template-columns:1fr;grid-template-rows:46vh 1fr;overflow:auto}.vimg{padding:70px 22px 34px}.vinfo{padding:22px}.hint{display:none}.arrows{bottom:150px}}
+</style></head><body class="cf-embed-mode">
+<div id="ld">LOADING GALLERY…</div>
+<div class="vig"></div>
+<div class="hud"><small>YOU ARE WALKING PAST</small><h1 id="ht"></h1></div>
+<div class="arrows"><button aria-label="Previous collection" id="pv" type="button">←</button><button aria-label="Next collection" id="nx" type="button">→</button></div>
+<div class="hint">SCROLL OR DRAG TO WALK ROUND<br/>CLICK A FRAME TO LOOK CLOSER</div>
+<section class="viewer" id="vw"><button class="back" id="vb" type="button">← BACK TO GALLERY</button>
+<div class="vimg" id="vi"><img alt="" id="vm"/><div class="vcount" id="vn"></div></div>
+<div class="vinfo"><div class="lab" id="pc"></div><h2 id="pt"></h2><h3 id="ps"></h3>
+<p id="vp"></p>
+<a class="btn" href="#portfolio" id="enq">EXPLORE OUR WORK →</a>
+<div class="pn"><button aria-label="Previous" id="pp" type="button">←</button><button aria-label="Next" id="pxn" type="button">→</button><span>CLICK IMAGE TO ZOOM</span></div></div></section>
+<div id="err">3D view needs WebGL and an internet connection (Three.js loads from a CDN).<br/>Please open this file in Chrome with internet on.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script src="/assets/js/embed-wall.js"></script></body></html>

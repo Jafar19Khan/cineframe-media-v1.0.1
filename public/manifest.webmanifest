@@ -1,0 +1,26 @@
+{
+  "name": "CINE FRAME MEDIA",
+  "short_name": "CINE FRAME",
+  "description": "Creative production, digital marketing, web engineering, and data analytics agency in Mumbai and Ratnagiri.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#DE8E0B",
+  "icons": [
+    {
+      "src": "/assets/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

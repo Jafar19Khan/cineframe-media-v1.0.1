@@ -1,0 +1,24 @@
+{
+  "name": "cineframe-media",
+  "version": "1.0.1",
+  "description": "CINE FRAME MEDIA — Full-stack Cloudflare Workers + Hono + D1 + R2 + KV + SSR agency platform",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "tsc --noEmit",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply cineframe-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply cineframe-db --remote"
+  },
+  "dependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "typescript": "^7.0.2",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.99.0"
+  }
+}
